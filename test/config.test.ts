@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createVerifier, VerifierConfigError } from '../src/index.ts';
 import { bundle, cert, pem, VERIFY_TIME } from './helpers/fixtures.ts';
-import { parseCertificate } from '../src/internal.ts';
+import { parseCertificate, toPem } from '../src/internal.ts';
 import { withExtension } from './helpers/der.ts';
 
 function configError(fn: () => unknown, code: string) {
@@ -68,6 +68,15 @@ test('verify: lowering a limit takes effect', () => {
   const v = createVerifier(bundle(['rootA']), { limits: { maxIntermediates: 1 } });
   const r = v.verify({ hostname: 'app.example.com', leaf: pem('leafA'), intermediates: [cert('interA'), cert('rootA')], time: VERIFY_TIME });
   assert.equal(r.ok ? 'ok' : r.reason, 'input_too_large');
+});
+
+test('bundle: v1 certificates are rejected; unverifiable self-issued roots are a configuration error', async () => {
+  const { upstreamCases } = await import('./corpus/upstream.ts');
+  const v1 = upstreamCases.find((c) => c.name === 'X509v1Intermediate')!.intermediates![0]; // a v1 CA certificate
+  configError(() => createVerifier(v1), 'not_a_ca');
+  const der = Buffer.from(pem('rootB').split('\n').slice(1, -2).join(''), 'base64');
+  der[der.length - 3] ^= 1; // break the self-signature
+  configError(() => createVerifier(pem('rootA') + toPem(der)), 'unverifiable_root');
 });
 
 test('verify: oversized OIDs are rejected cheaply (review finding, DoS)', () => {
