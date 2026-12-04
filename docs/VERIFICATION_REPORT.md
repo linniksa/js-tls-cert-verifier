@@ -119,6 +119,6 @@ The fixed state after pass 4 has **not** been re-reviewed.
 
 ## Readiness
 
-**Publication:** after a re-review of the state after pass 4, once `"private": true` is removed. Licensing (BSD-3 with the Go notice, PSL MPL-2.0 note) and the tarball contents were checked.
+**Original publication recommendation:** re-review the state after pass 4. Licensing (BSD-3 with the Go notice, PSL MPL-2.0 note) and the tarball contents were checked.
 
 **Production:** not yet. It needs an independent security review by a party outside this development process, runs on the supported Node range (24.11 and the latest 24.x) and target platforms, and fuzzing of `parseCertificate` and `parsePemCertificates`.

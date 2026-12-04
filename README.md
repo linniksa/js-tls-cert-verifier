@@ -7,7 +7,7 @@ Offline verification of a TLS server certificate chain and hostname against a CA
 - Hostname rules follow Chromium 156, including the public suffix check for wildcards.
 - No network, subprocesses or system trust store.
 
-> Status: 0.1.0, unpublished (`"private": true`). Read the [verification report](docs/VERIFICATION_REPORT.md) before using it in production.
+Install with `npm install tls-cert-verifier`. Read the [verification report](https://github.com/linniksa/tls-cert-verifier/blob/main/docs/VERIFICATION_REPORT.md) before using it in production.
 
 ## API
 
@@ -27,7 +27,7 @@ const result = verifier.verify({
 // → { ok: false, reason: 'expired' | 'hostname_mismatch' | 'unknown_authority' | ..., message, certificate? }
 ```
 
-`verify` never throws. `reason` is one of the `FailureReason` values in [src/types.ts](src/types.ts). Configuration errors (`VerifierConfigError.code`) are `invalid_argument`, `empty_bundle`, `malformed_pem`, `unexpected_pem_block` (for example a private key in the bundle), `malformed_certificate`, `not_a_ca`, `no_trust_anchors`, `unverifiable_root`, `bundle_too_large`, `too_many_certificates`, `invalid_limits` and `unsupported_runtime`.
+`verify` never throws. `reason` is one of the `FailureReason` values in [src/types.ts](https://github.com/linniksa/tls-cert-verifier/blob/main/src/types.ts). Configuration errors (`VerifierConfigError.code`) are `invalid_argument`, `empty_bundle`, `malformed_pem`, `unexpected_pem_block` (for example a private key in the bundle), `malformed_certificate`, `not_a_ca`, `no_trust_anchors`, `unverifiable_root`, `bundle_too_large`, `too_many_certificates`, `invalid_limits` and `unsupported_runtime`.
 
 How the bundle is classified: only a self-issued certificate whose signature verifies with its own key becomes a trust anchor. Every other CA certificate in the bundle, like every certificate the server sends, is only an untrusted intermediate. A self-issued certificate that is not self-signed is accepted as an intermediate only when it looks like a key rollover (it verifies under another same-name bundle certificate, or its authorityKeyIdentifier names a key other than its own); otherwise it is reported as `unverifiable_root`.
 
@@ -53,7 +53,7 @@ What `ok: true` means: the presented chain is signed up to a trust anchor in *yo
 
 ## Behavior vs Go and Chromium
 
-Rule-by-rule mapping with sources and tests: [docs/UPSTREAM_MAP.md](docs/UPSTREAM_MAP.md). Main points:
+Rule-by-rule mapping with sources and tests: [docs/UPSTREAM_MAP.md](https://github.com/linniksa/tls-cert-verifier/blob/main/docs/UPSTREAM_MAP.md). Main points:
 
 - **Go:** path building, cycles, signature budget, BasicConstraints, pathLen, EKU nesting, Name Constraints (DNS/IP/email/URI) and unknown critical extensions.
 - **Chromium:** wildcards are refused directly under an ICANN public suffix (`*.com`, `*.co.uk`, `*.corp`). Intermediates need keyCertSign. Ed25519 is rejected. A trust anchor cannot be the leaf. A critical `msApplicationPolicies` is allowed when EKU is present.

@@ -1,7 +1,6 @@
 {
   "name": "tls-cert-verifier",
   "version": "0.1.0",
-  "private": true,
   "description": "Offline TLS server certificate chain and hostname verification for Node.js, ported from Go crypto/x509",
   "license": "BSD-3-Clause",
   "type": "module",
