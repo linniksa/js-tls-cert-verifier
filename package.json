@@ -43,6 +43,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/linniksa/tls-cert-verifier.git"
+    "url": "git+https://github.com/linniksa/js-tls-cert-verifier.git"
   }
 }
