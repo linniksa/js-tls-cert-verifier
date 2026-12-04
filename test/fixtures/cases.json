@@ -1,0 +1,1783 @@
+{
+  "cases": [
+    {
+      "name": "valid-leaf-intermediate-root",
+      "description": "leaf → presented intermediate → bundled root",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "valid-second-san",
+      "description": "second dNSName",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "www.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "valid-ipv4-san",
+      "description": "IPv4 iPAddress SAN",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "10.1.2.3",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "valid-ipv6-san",
+      "description": "IPv6 iPAddress SAN, bracketed",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "[2001:db8::1]",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "valid-ipv6-san-bare",
+      "description": "IPv6 iPAddress SAN, bare",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "2001:db8::1",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "valid-uppercase-hostname",
+      "description": "ASCII case is folded",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "APP.Example.COM",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "valid-trailing-dot",
+      "description": "absolute reference name",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com.",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "valid-intermediate-from-bundle",
+      "description": "intermediate only in the bundle, none presented",
+      "bundle": [
+        "rootA",
+        "interA"
+      ],
+      "leaf": "leafA",
+      "intermediates": null,
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "valid-presented-root-copy",
+      "description": "server also sends the root",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interA",
+        "rootA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "valid-duplicate-intermediates",
+      "description": "intermediate presented twice, bundle has duplicates",
+      "bundle": [
+        "rootA",
+        "rootA",
+        "interA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interA",
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "valid-shuffled-order",
+      "description": "presented certificates out of order",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "rootA",
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "hostname-mismatch",
+      "description": "name not in SAN",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "evil.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "hostname_mismatch",
+      "goOk": false,
+      "goError": "x509: certificate is valid for app.example.com, www.example.com, not evil.example.com"
+    },
+    {
+      "name": "ip-mismatch",
+      "description": "IP not in SAN",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "10.1.2.4",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "hostname_mismatch",
+      "goOk": false,
+      "goError": "x509: certificate is valid for 10.1.2.3, 2001:db8::1, not 10.1.2.4"
+    },
+    {
+      "name": "missing-intermediate",
+      "description": "intermediate neither presented nor bundled",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": null,
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "unknown_authority",
+      "goOk": false,
+      "goError": "x509: certificate signed by unknown authority"
+    },
+    {
+      "name": "invalid-hostname-spaces",
+      "description": "not a hostname",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "invalid_hostname",
+      "goOk": false,
+      "goError": "x509: certificate is valid for app.example.com, www.example.com, not app example.com"
+    },
+    {
+      "name": "invalid-hostname-legacy-ipv4",
+      "description": "non-canonical IPv4 literal",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "0xa.1.2.3",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "invalid_hostname",
+      "goOk": false,
+      "goError": "x509: certificate is valid for app.example.com, www.example.com, not 0xa.1.2.3"
+    },
+    {
+      "name": "invalid-hostname-unicode",
+      "description": "U-label instead of A-label",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "приложение.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "invalid_hostname",
+      "goOk": false,
+      "goError": "x509: certificate is valid for app.example.com, www.example.com, not приложение.example.com"
+    },
+    {
+      "name": "ip-in-dnsname-only",
+      "description": "IP reference does not match a dNSName",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafIPasDNS",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "10.9.9.9",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "hostname_mismatch",
+      "goOk": false,
+      "goError": "x509: cannot validate certificate for 10.9.9.9 because it doesn't contain any IP SANs"
+    },
+    {
+      "name": "valid-non-corp-domain",
+      "description": "any public-style domain, no corporate suffix",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafOrg",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "portal.example.org",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "valid-corp-domain",
+      "description": "unknown TLD, exact name",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafCorp",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.corp",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "valid-corp-wildcard",
+      "description": "wildcard under a non-suffix of an unknown TLD",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafCorp",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "x.svc.example.corp",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "wildcard-match",
+      "description": "*.example.com matches app.example.com",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafWild",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "wildcard-one-label-only",
+      "description": "*.example.com does not match a.b.example.com",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafWild",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "a.b.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "hostname_mismatch",
+      "goOk": false,
+      "goError": "x509: certificate is valid for *.example.com, not a.b.example.com"
+    },
+    {
+      "name": "wildcard-not-apex",
+      "description": "*.example.com does not match example.com",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafWild",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "hostname_mismatch",
+      "goOk": false,
+      "goError": "x509: certificate is valid for *.example.com, not example.com"
+    },
+    {
+      "name": "wildcard-public-suffix",
+      "description": "*.com must not match example.com",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafWildCom",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "hostname_mismatch",
+      "goOk": true
+    },
+    {
+      "name": "wildcard-multilabel-suffix",
+      "description": "*.co.uk must not match example.co.uk",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafWildCoUk",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "example.co.uk",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "hostname_mismatch",
+      "goOk": true
+    },
+    {
+      "name": "wildcard-under-registrable",
+      "description": "*.example.co.uk matches app.example.co.uk",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafWildCoUk",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.co.uk",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "wildcard-unknown-tld",
+      "description": "*.corp must not match app.corp",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafWildCorp",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.corp",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "hostname_mismatch",
+      "goOk": true
+    },
+    {
+      "name": "wildcard-partial-label",
+      "description": "partial-label wildcards are not supported",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafPartialWild",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app1.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "hostname_mismatch",
+      "goOk": false,
+      "goError": "x509: certificate is valid for app*.example.com, not app1.example.com"
+    },
+    {
+      "name": "foreign-root",
+      "description": "chain to a root not in the bundle",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafB",
+      "intermediates": [
+        "interB",
+        "rootB"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "unknown_authority",
+      "goOk": false,
+      "goError": "x509: certificate signed by unknown authority"
+    },
+    {
+      "name": "bundle-intermediate-not-root",
+      "description": "an intermediate in the bundle is not a trust anchor",
+      "bundle": [
+        "rootB",
+        "interA"
+      ],
+      "leaf": "leafA",
+      "intermediates": null,
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "unknown_authority",
+      "goOk": false,
+      "goError": "x509: certificate signed by unknown authority"
+    },
+    {
+      "name": "impostor-chain",
+      "description": "impostor chain with interA's name leads to a foreign root",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafImpostor",
+      "intermediates": [
+        "interAImpostor"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "unknown_authority",
+      "goOk": false,
+      "goError": "x509: certificate signed by unknown authority"
+    },
+    {
+      "name": "impostor-intermediate",
+      "description": "impostor with interA's name and SKI cannot have signed leafA",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interAImpostor"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "bad_signature",
+      "goOk": false,
+      "goError": "x509: certificate signed by unknown authority (possibly because of \"x509: ECDSA verification failure\" while trying to verify candidate authority certificate \"Test Intermediate A\")"
+    },
+    {
+      "name": "tampered-signature",
+      "description": "a signature byte flipped",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA-badsig",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "bad_signature",
+      "goOk": false,
+      "goError": "x509: certificate signed by unknown authority (possibly because of \"x509: ECDSA verification failure\" while trying to verify candidate authority certificate \"Test Intermediate A\")"
+    },
+    {
+      "name": "tampered-tbs",
+      "description": "a SAN byte changed after signing",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA-badtbs",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "bad_signature",
+      "goOk": false,
+      "goError": "x509: certificate signed by unknown authority (possibly because of \"x509: ECDSA verification failure\" while trying to verify candidate authority certificate \"Test Intermediate A\")"
+    },
+    {
+      "name": "corrupted-candidate-then-valid",
+      "description": "first candidate has a bad signature, second is valid",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interA-badsig",
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "corrupted-candidate-only",
+      "description": "only the corrupted candidate",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interA-badsig"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "bad_signature",
+      "goOk": false,
+      "goError": "x509: certificate signed by unknown authority (possibly because of \"x509: ECDSA verification failure\" while trying to verify candidate authority certificate \"Test Root A\")"
+    },
+    {
+      "name": "expired-candidate-then-valid",
+      "description": "expired copy of the intermediate is tried first",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interAExpired",
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "expired-intermediate",
+      "description": "only an expired intermediate",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interAExpired"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "expired",
+      "goOk": false,
+      "goError": "x509: certificate has expired or is not yet valid: current time 2026-06-15T12:00:00Z is after 2025-01-01T00:00:00Z"
+    },
+    {
+      "name": "malformed-candidate-then-valid",
+      "description": "an unparseable presented certificate is skipped",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "garbage",
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "expired-leaf",
+      "description": "notAfter one second before the verification time",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafExpired",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "expired",
+      "goOk": false,
+      "goError": "x509: certificate has expired or is not yet valid: current time 2026-06-15T12:00:00Z is after 2026-06-15T11:59:59Z"
+    },
+    {
+      "name": "not-yet-valid-leaf",
+      "description": "notBefore one second after the verification time",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafNotYet",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "not_yet_valid",
+      "goOk": false,
+      "goError": "x509: certificate has expired or is not yet valid: current time 2026-06-15T12:00:00Z is before 2026-06-15T12:00:01Z"
+    },
+    {
+      "name": "valid-notafter-inclusive",
+      "description": "notAfter equal to the verification time is still valid",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafEdge",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "expired-root",
+      "description": "trust anchor expired",
+      "bundle": [
+        "rootExpired"
+      ],
+      "leaf": "leafUnderExpiredRoot",
+      "intermediates": null,
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "expired",
+      "goOk": false,
+      "goError": "x509: certificate has expired or is not yet valid: current time 2026-06-15T12:00:00Z is after 2026-01-01T00:00:00Z"
+    },
+    {
+      "name": "eku-client-only",
+      "description": "leaf EKU without serverAuth",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafClientAuth",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "incompatible_usage",
+      "goOk": false,
+      "goError": "x509: certificate specifies an incompatible key usage"
+    },
+    {
+      "name": "eku-absent",
+      "description": "leaf without EKU is accepted (Go, Chromium)",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafNoEKU",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "eku-any",
+      "description": "anyExtendedKeyUsage is accepted (Go, Chromium non-strict)",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafAnyEKU",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "eku-intermediate-restricts",
+      "description": "intermediate EKU excludes serverAuth",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafUnderClientInter",
+      "intermediates": [
+        "interClientOnly"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "incompatible_usage",
+      "goOk": false,
+      "goError": "x509: certificate specifies an incompatible key usage"
+    },
+    {
+      "name": "eku-alternate-path",
+      "description": "first path fails EKU, an alternate intermediate allows it",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafUnderClientInter",
+      "intermediates": [
+        "interClientOnly",
+        "interServerEKU"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "ku-leaf-wrong",
+      "description": "leaf KU without digitalSignature",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafKUCertSign",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "invalid_key_usage",
+      "goOk": true
+    },
+    {
+      "name": "ku-leaf-rsa-keyencipherment",
+      "description": "RSA leaf with keyEncipherment only",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafRSAKeyEnc",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "ku-leaf-ec-keyencipherment",
+      "description": "EC leaf with keyEncipherment only",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafECKeyEnc",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "invalid_key_usage",
+      "goOk": true
+    },
+    {
+      "name": "ku-intermediate-no-certsign",
+      "description": "issuer KU lacks keyCertSign",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafUnderNoCertSign",
+      "intermediates": [
+        "interNoCertSign"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "not_authorized_to_sign",
+      "goOk": false,
+      "goError": "x509: certificate signed by unknown authority (possibly because of \"x509: invalid signature: parent certificate cannot sign this kind of certificate\" while trying to verify candidate authority certificate \"Intermediate Without CertSign\")"
+    },
+    {
+      "name": "issuer-ca-false",
+      "description": "issuer has cA=FALSE",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafUnderNotCA",
+      "intermediates": [
+        "interNotCA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "not_authorized_to_sign",
+      "goOk": false,
+      "goError": "x509: certificate signed by unknown authority (possibly because of \"x509: invalid signature: parent certificate cannot sign this kind of certificate\" while trying to verify candidate authority certificate \"Intermediate CA False\")"
+    },
+    {
+      "name": "issuer-no-basic-constraints",
+      "description": "issuer without basicConstraints",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafUnderNoBC",
+      "intermediates": [
+        "interNoBC"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "not_authorized_to_sign",
+      "goOk": false,
+      "goError": "x509: certificate signed by unknown authority (possibly because of \"x509: invalid signature: parent certificate cannot sign this kind of certificate\" while trying to verify candidate authority certificate \"Intermediate No BasicConstraints\")"
+    },
+    {
+      "name": "pathlen-exceeded",
+      "description": "pathLen 0 CA followed by another intermediate",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafUnderSubPL0",
+      "intermediates": [
+        "subUnderPL0",
+        "interPL0"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "path_length_exceeded",
+      "goOk": false,
+      "goError": "x509: too many intermediates for path length constraint"
+    },
+    {
+      "name": "pathlen-zero-ok",
+      "description": "pathLen 0 CA issuing the leaf directly",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafUnderPL0",
+      "intermediates": [
+        "interPL0"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "pathlen-one-ok",
+      "description": "pathLen 1 CA followed by one intermediate",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafUnderSubPL1",
+      "intermediates": [
+        "subUnderPL1",
+        "interPL1"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "nc-permitted-ok",
+      "description": "DNS and IP inside permitted subtrees",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafNCPermOK",
+      "intermediates": [
+        "interNCPerm"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "nc-permitted-violation",
+      "description": "a second SAN outside the permitted subtree (all SANs are checked)",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafNCPermBad",
+      "intermediates": [
+        "interNCPerm"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "name_constraints_violation",
+      "goOk": false,
+      "goError": "x509: a root or intermediate certificate is not authorized to sign for this name: DNS name \"evil.example.org\" is not permitted by any constraint"
+    },
+    {
+      "name": "nc-permitted-ip-violation",
+      "description": "IP SAN outside the permitted range",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafNCPermBadIP",
+      "intermediates": [
+        "interNCPerm"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "name_constraints_violation",
+      "goOk": false,
+      "goError": "x509: a root or intermediate certificate is not authorized to sign for this name: IP address \"192.168.1.1\" is not permitted by any constraint"
+    },
+    {
+      "name": "nc-excluded-ok",
+      "description": "name outside the excluded subtree",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafNCExclOK",
+      "intermediates": [
+        "interNCExcl"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "nc-excluded-violation",
+      "description": "name inside the excluded subtree",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafNCExclBad",
+      "intermediates": [
+        "interNCExcl"
+      ],
+      "hostname": "db.secret.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "name_constraints_violation",
+      "goOk": false,
+      "goError": "x509: a root or intermediate certificate is not authorized to sign for this name: DNS name \"db.secret.example.com\" is excluded by constraint \"secret.example.com\""
+    },
+    {
+      "name": "nc-excluded-wildcard",
+      "description": "wildcard SAN that could cover an excluded name",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafNCExclWild",
+      "intermediates": [
+        "interNCExcl"
+      ],
+      "hostname": "b.example.net",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "name_constraints_violation",
+      "goOk": false,
+      "goError": "x509: a root or intermediate certificate is not authorized to sign for this name: DNS name \"*.example.net\" is excluded by constraint \"a.example.net\""
+    },
+    {
+      "name": "nc-on-root",
+      "description": "constraints of the trust anchor apply (Go)",
+      "bundle": [
+        "rootNC"
+      ],
+      "leaf": "leafUnderRootNC",
+      "intermediates": null,
+      "hostname": "evil.example.org",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "name_constraints_violation",
+      "goOk": false,
+      "goError": "x509: a root or intermediate certificate is not authorized to sign for this name: DNS name \"evil.example.org\" is not permitted by any constraint"
+    },
+    {
+      "name": "nc-directoryname-critical",
+      "description": "critical NC with an unsupported name type",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafUnderNCDir",
+      "intermediates": [
+        "interNCDir"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "unhandled_critical_extension",
+      "goOk": false,
+      "goError": "x509: unhandled critical extension"
+    },
+    {
+      "name": "unknown-critical-leaf",
+      "description": "unknown critical extension on the leaf",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafUnknownCrit",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "unhandled_critical_extension",
+      "goOk": false,
+      "goError": "x509: unhandled critical extension"
+    },
+    {
+      "name": "unknown-noncritical-leaf",
+      "description": "unknown non-critical extension is ignored",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafUnknownNonCrit",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "unknown-critical-intermediate",
+      "description": "unknown critical extension on the intermediate",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafUnderUnknownCrit",
+      "intermediates": [
+        "interUnknownCrit"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "unhandled_critical_extension",
+      "goOk": false,
+      "goError": "x509: unhandled critical extension"
+    },
+    {
+      "name": "ms-application-policies-with-eku",
+      "description": "critical msApplicationPolicies ignored when EKU is present (Chromium)",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafMSAppPol",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": false,
+      "goError": "x509: unhandled critical extension"
+    },
+    {
+      "name": "ms-application-policies-without-eku",
+      "description": "critical msApplicationPolicies without EKU",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafMSAppPolNoEKU",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "unhandled_critical_extension",
+      "goOk": false,
+      "goError": "x509: unhandled critical extension"
+    },
+    {
+      "name": "critical-crldp",
+      "description": "critical CRL distribution points (Chromium rejects, Go accepts)",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafCritCRLDP",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "unhandled_critical_extension",
+      "goOk": true
+    },
+    {
+      "name": "policy-require-explicit",
+      "description": "requireExplicitPolicy is not evaluated (fail closed)",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafUnderReqPolicy",
+      "intermediates": [
+        "interReqPolicy"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "unsupported_policy",
+      "goOk": false,
+      "goError": "x509: no valid chains built: 1 candidate chains with invalid policies"
+    },
+    {
+      "name": "valid-rsa-pss",
+      "description": "RSA root, RSA-PSS signed intermediate and leaf",
+      "bundle": [
+        "rootRSA"
+      ],
+      "leaf": "leafRSAPSS",
+      "intermediates": [
+        "interRSAPSS"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "weak-rsa-issuer",
+      "description": "issuer RSA key below 2048 bits",
+      "bundle": [
+        "rootRSA"
+      ],
+      "leaf": "leafUnderRSA1024",
+      "intermediates": [
+        "interRSA1024"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "weak_key",
+      "goOk": true
+    },
+    {
+      "name": "ed25519-issuer",
+      "description": "Ed25519 issuer is not accepted (Chromium)",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafUnderEd",
+      "intermediates": [
+        "interEd"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "unsupported_algorithm",
+      "goOk": true
+    },
+    {
+      "name": "leaf-is-trust-anchor",
+      "description": "bundled self-signed certificate used as the leaf (Chromium rejects, Go accepts)",
+      "bundle": [
+        "selfSignedServer"
+      ],
+      "leaf": "selfSignedServer",
+      "intermediates": null,
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "leaf_is_trust_anchor",
+      "goOk": true
+    },
+    {
+      "name": "self-signed-leaf-not-in-bundle",
+      "description": "self-signed server certificate not in the bundle",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "selfSignedServer",
+      "intermediates": null,
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "unknown_authority",
+      "goOk": false,
+      "goError": "x509: certificate signed by unknown authority"
+    },
+    {
+      "name": "cycle-no-root",
+      "description": "mutually cross-signed intermediates without a path to a root",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafUnderCycle",
+      "intermediates": [
+        "cycleXbyY",
+        "cycleY"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "unknown_authority",
+      "goOk": false,
+      "goError": "x509: certificate signed by unknown authority"
+    },
+    {
+      "name": "cycle-with-exit",
+      "description": "cycle plus one cross-sign to the bundled root",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafUnderCycle",
+      "intermediates": [
+        "cycleXbyY",
+        "cycleY",
+        "cycleXbyRoot"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "limit-signature-checks",
+      "description": "110 same-name candidates before the real intermediate",
+      "bundle": [
+        "rootA",
+        "bogusInterA000",
+        "bogusInterA001",
+        "bogusInterA002",
+        "bogusInterA003",
+        "bogusInterA004",
+        "bogusInterA005",
+        "bogusInterA006",
+        "bogusInterA007",
+        "bogusInterA008",
+        "bogusInterA009",
+        "bogusInterA010",
+        "bogusInterA011",
+        "bogusInterA012",
+        "bogusInterA013",
+        "bogusInterA014",
+        "bogusInterA015",
+        "bogusInterA016",
+        "bogusInterA017",
+        "bogusInterA018",
+        "bogusInterA019",
+        "bogusInterA020",
+        "bogusInterA021",
+        "bogusInterA022",
+        "bogusInterA023",
+        "bogusInterA024",
+        "bogusInterA025",
+        "bogusInterA026",
+        "bogusInterA027",
+        "bogusInterA028",
+        "bogusInterA029",
+        "bogusInterA030",
+        "bogusInterA031",
+        "bogusInterA032",
+        "bogusInterA033",
+        "bogusInterA034",
+        "bogusInterA035",
+        "bogusInterA036",
+        "bogusInterA037",
+        "bogusInterA038",
+        "bogusInterA039",
+        "bogusInterA040",
+        "bogusInterA041",
+        "bogusInterA042",
+        "bogusInterA043",
+        "bogusInterA044",
+        "bogusInterA045",
+        "bogusInterA046",
+        "bogusInterA047",
+        "bogusInterA048",
+        "bogusInterA049",
+        "bogusInterA050",
+        "bogusInterA051",
+        "bogusInterA052",
+        "bogusInterA053",
+        "bogusInterA054",
+        "bogusInterA055",
+        "bogusInterA056",
+        "bogusInterA057",
+        "bogusInterA058",
+        "bogusInterA059",
+        "bogusInterA060",
+        "bogusInterA061",
+        "bogusInterA062",
+        "bogusInterA063",
+        "bogusInterA064",
+        "bogusInterA065",
+        "bogusInterA066",
+        "bogusInterA067",
+        "bogusInterA068",
+        "bogusInterA069",
+        "bogusInterA070",
+        "bogusInterA071",
+        "bogusInterA072",
+        "bogusInterA073",
+        "bogusInterA074",
+        "bogusInterA075",
+        "bogusInterA076",
+        "bogusInterA077",
+        "bogusInterA078",
+        "bogusInterA079",
+        "bogusInterA080",
+        "bogusInterA081",
+        "bogusInterA082",
+        "bogusInterA083",
+        "bogusInterA084",
+        "bogusInterA085",
+        "bogusInterA086",
+        "bogusInterA087",
+        "bogusInterA088",
+        "bogusInterA089",
+        "bogusInterA090",
+        "bogusInterA091",
+        "bogusInterA092",
+        "bogusInterA093",
+        "bogusInterA094",
+        "bogusInterA095",
+        "bogusInterA096",
+        "bogusInterA097",
+        "bogusInterA098",
+        "bogusInterA099",
+        "bogusInterA100",
+        "bogusInterA101",
+        "bogusInterA102",
+        "bogusInterA103",
+        "bogusInterA104",
+        "bogusInterA105",
+        "bogusInterA106",
+        "bogusInterA107",
+        "bogusInterA108",
+        "bogusInterA109",
+        "interA"
+      ],
+      "leaf": "leafA",
+      "intermediates": null,
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "path_building_limit",
+      "goOk": false,
+      "goError": "x509: signature check attempts limit reached while verifying certificate chain"
+    },
+    {
+      "name": "limit-few-bogus-candidates",
+      "description": "10 same-name candidates before the real intermediate",
+      "bundle": [
+        "rootA",
+        "bogusInterA000",
+        "bogusInterA001",
+        "bogusInterA002",
+        "bogusInterA003",
+        "bogusInterA004",
+        "bogusInterA005",
+        "bogusInterA006",
+        "bogusInterA007",
+        "bogusInterA008",
+        "bogusInterA009",
+        "interA"
+      ],
+      "leaf": "leafA",
+      "intermediates": null,
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "limit-too-many-intermediates",
+      "description": "17 presented certificates",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "interA",
+        "interA",
+        "interA",
+        "interA",
+        "interA",
+        "interA",
+        "interA",
+        "interA",
+        "interA",
+        "interA",
+        "interA",
+        "interA",
+        "interA",
+        "interA",
+        "interA",
+        "interA",
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "input_too_large",
+      "goOk": true
+    },
+    {
+      "name": "limit-certificate-size",
+      "description": "leaf larger than 64 KiB",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafHuge",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "input_too_large",
+      "goOk": true
+    },
+    {
+      "name": "limit-name-constraint-work",
+      "description": "1100 SANs × 1000 constraints exceeds the comparison budget",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafManySANs",
+      "intermediates": [
+        "interNCMany"
+      ],
+      "hostname": "h0.p0.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "path_building_limit",
+      "goOk": true
+    },
+    {
+      "name": "limit-name-constraint-empty-last",
+      "description": "scanning for an empty constraint is charged to the budget too",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafManySANsEmpty",
+      "intermediates": [
+        "interNCManyEmpty"
+      ],
+      "hostname": "h0.p0.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "path_building_limit",
+      "goOk": true
+    },
+    {
+      "name": "san-constructed-dnsname",
+      "description": "constructed [2] SAN cannot bypass name constraints",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafConstructedDNS",
+      "intermediates": [
+        "interNCPerm"
+      ],
+      "hostname": "victim.example.org",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "malformed_certificate",
+      "goOk": false,
+      "goError": "x509: certificate is not valid for any names, but wanted to match victim.example.org"
+    },
+    {
+      "name": "san-constructed-ip",
+      "description": "constructed [7] SAN cannot bypass IP name constraints",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafConstructedIP",
+      "intermediates": [
+        "interNCPerm"
+      ],
+      "hostname": "8.8.8.8",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "malformed_certificate",
+      "goOk": false,
+      "goError": "x509: cannot validate certificate for 8.8.8.8 because it doesn't contain any IP SANs"
+    },
+    {
+      "name": "limit-huge-oid",
+      "description": "15 presented certificates with a 30 KB OID do not stall verification",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA",
+      "intermediates": [
+        "hugeOID",
+        "hugeOID",
+        "hugeOID",
+        "hugeOID",
+        "hugeOID",
+        "hugeOID",
+        "hugeOID",
+        "hugeOID",
+        "hugeOID",
+        "hugeOID",
+        "hugeOID",
+        "hugeOID",
+        "hugeOID",
+        "hugeOID",
+        "hugeOID",
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "nc-uri-email-exact-host",
+      "description": "URI and email on exactly the permitted host",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafHostExact",
+      "intermediates": [
+        "interNCHost"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "nc-uri-subdomain",
+      "description": "URI host constraint without a leading dot does not permit subdomains",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafURISub",
+      "intermediates": [
+        "interNCHost"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "name_constraints_violation",
+      "goOk": true
+    },
+    {
+      "name": "nc-email-subdomain",
+      "description": "email host constraint without a leading dot does not permit subdomains",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafEmailSub",
+      "intermediates": [
+        "interNCHost"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "name_constraints_violation",
+      "goOk": true
+    },
+    {
+      "name": "nc-uri-no-authority",
+      "description": "URI without an authority has no host to match",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafURINoAuthority",
+      "intermediates": [
+        "interNCHost"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "name_constraints_violation",
+      "goOk": false,
+      "goError": "x509: a root or intermediate certificate is not authorized to sign for this name: URI with empty host (\"https:service.example/path\") cannot be matched against constraints"
+    },
+    {
+      "name": "nc-uri-email-leading-dot",
+      "description": "\".host\" permits subdomains",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafHostDot",
+      "intermediates": [
+        "interNCHostDot"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "nc-uri-empty-authority",
+      "description": "URI with an empty authority; WHATWG would take the host from the path",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafURIEmptyAuthority",
+      "intermediates": [
+        "interNCHost"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "name_constraints_violation",
+      "goOk": false,
+      "goError": "x509: a root or intermediate certificate is not authorized to sign for this name: URI with empty host (\"https:///service.example/path\") cannot be matched against constraints"
+    },
+    {
+      "name": "nc-uri-excluded-subdomain",
+      "description": "an excluded URI host also excludes its subdomains (Go rule kept for exclusions)",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafURIExclSub",
+      "intermediates": [
+        "interNCHostExcl"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "name_constraints_violation",
+      "goOk": false,
+      "goError": "x509: a root or intermediate certificate is not authorized to sign for this name: URI \"https://sub.service.example/\" is excluded by constraint \"service.example\""
+    },
+    {
+      "name": "nc-uri-excluded-other",
+      "description": "names outside the excluded host are unaffected",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafURIExclOther",
+      "intermediates": [
+        "interNCHostExcl"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "nc-subject-email-no-san",
+      "description": "an email constraint applies to the subject emailAddress of a SAN-less intermediate",
+      "bundle": [
+        "rootNCEmail"
+      ],
+      "leaf": "leafUnderSubjectEmail",
+      "intermediates": [
+        "interSubjectEmail"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "name_constraints_violation",
+      "goOk": true
+    },
+    {
+      "name": "nc-subject-email-permitted",
+      "description": "a permitted subject emailAddress passes",
+      "bundle": [
+        "rootNCEmail"
+      ],
+      "leaf": "leafUnderSubjectEmailOK",
+      "intermediates": [
+        "interSubjectEmailOK"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "nc-subtree-maximum",
+      "description": "a subtree bound is rejected, not ignored",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafUnderNCMax",
+      "intermediates": [
+        "interNCMax"
+      ],
+      "hostname": "www.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "unknown_authority",
+      "goOk": true
+    },
+    {
+      "name": "rollover-new-with-old",
+      "description": "leaf → new root key (bundled, self-issued) → old root key",
+      "bundle": [
+        "rootROld",
+        "rootRNew"
+      ],
+      "leaf": "leafUnderRNew",
+      "intermediates": null,
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "ok",
+      "goOk": true
+    },
+    {
+      "name": "malformed-truncated-leaf",
+      "description": "truncated DER",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA-truncated",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "malformed_certificate",
+      "goOk": false,
+      "goError": "parse: x509: malformed certificate"
+    },
+    {
+      "name": "malformed-trailing-data",
+      "description": "DER followed by a trailing byte",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA-trailing",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "malformed_certificate",
+      "goOk": false,
+      "goError": "parse: x509: trailing data"
+    },
+    {
+      "name": "malformed-garbage-leaf",
+      "description": "not DER",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "garbage",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "malformed_certificate",
+      "goOk": false,
+      "goError": "parse: x509: malformed certificate"
+    },
+    {
+      "name": "malformed-nonminimal-length",
+      "description": "non-minimal length encoding",
+      "bundle": [
+        "rootA"
+      ],
+      "leaf": "leafA-nonminimal",
+      "intermediates": [
+        "interA"
+      ],
+      "hostname": "app.example.com",
+      "time": "2026-06-15T12:00:00Z",
+      "expect": "malformed_certificate",
+      "goOk": false,
+      "goError": "parse: x509: malformed certificate"
+    }
+  ],
+  "generator": "test/fixtures/gen (go run .)",
+  "go": "go1.27.4",
+  "verifyTime": "2026-06-15T12:00:00Z"
+}
