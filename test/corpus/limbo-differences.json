@@ -1,0 +1,326 @@
+[
+ {
+  "id": "pathlen::validation-ignores-pathlen-in-leaf",
+  "expected": "SUCCESS",
+  "go": "ok",
+  "ours": "invalid_key_usage"
+ },
+ {
+  "id": "pathlen::self-issued-certs-pathlen",
+  "expected": "SUCCESS",
+  "go": "reject",
+  "ours": "path_length_exceeded"
+ },
+ {
+  "id": "pathological::nc-dos-1",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "input_too_large"
+ },
+ {
+  "id": "pathological::nc-dos-2",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "path_building_limit"
+ },
+ {
+  "id": "rfc5280::aki::leaf-missing-aki",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "rfc5280::aki::intermediate-missing-aki",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "rfc5280::aki::cross-signed-root-missing-aki",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "rfc5280::eku::ee-eku-empty",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "malformed_certificate"
+ },
+ {
+  "id": "rfc5280::nc::permitted-dns-match-noncritical",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "rfc5280::nc::permitted-self-issued",
+  "expected": "SUCCESS",
+  "go": "reject",
+  "ours": "name_constraints_violation"
+ },
+ {
+  "id": "rfc5280::nc::invalid-dnsname-leading-period",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "rfc5280::nc::not-allowed-in-ee-noncritical",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "name_constraints_violation"
+ },
+ {
+  "id": "rfc5280::nc::not-allowed-in-ee-critical",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "name_constraints_violation"
+ },
+ {
+  "id": "rfc5280::nc::nc-forbids-othername-noop",
+  "expected": "SUCCESS",
+  "go": "reject",
+  "ours": "unhandled_critical_extension"
+ },
+ {
+  "id": "rfc5280::pc::ica-noncritical-pc",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "unsupported_policy"
+ },
+ {
+  "id": "rfc5280::san::noncritical-with-empty-subject",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "rfc5280::san::underscore-dns",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "rfc5280::serial::too-long",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "rfc5280::serial::zero",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "rfc5280::ski::root-missing-ski",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "rfc5280::ski::intermediate-missing-ski",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "rfc5280::validity::notafter-fractional",
+  "expected": "SUCCESS",
+  "go": "reject",
+  "ours": "expired"
+ },
+ {
+  "id": "rfc5280::ca-empty-subject",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "rfc5280::root-non-critical-basic-constraints",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "rfc5280::root-inconsistent-ca-extensions",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "unknown_authority"
+ },
+ {
+  "id": "rfc5280::leaf-ku-keycertsign",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "invalid_key_usage"
+ },
+ {
+  "id": "rfc5280::ca-as-leaf",
+  "expected": "SUCCESS",
+  "go": "ok",
+  "ours": "invalid_key_usage"
+ },
+ {
+  "id": "webpki::aki::root-with-aki-missing-keyidentifier",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::aki::root-with-aki-authoritycertissuer",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::aki::root-with-aki-authoritycertserialnumber",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::aki::root-with-aki-all-fields",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::aki::root-with-aki-ski-mismatch",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::cn::ipv4-hex-mismatch",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::cn::ipv4-leading-zeros-mismatch",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::cn::ipv6-uppercase-mismatch",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::cn::ipv6-uncompressed-mismatch",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::cn::ipv6-non-rfc5952-mismatch",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::cn::punycode-not-in-san",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::cn::utf8-vs-punycode-mismatch",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::cn::not-in-san",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::cn::case-mismatch",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::eku::ee-anyeku",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::eku::ee-critical-eku",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::eku::ee-without-eku",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::eku::root-has-eku",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::san::public-suffix-wildcard-san",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "hostname_mismatch"
+ },
+ {
+  "id": "webpki::san::san-critical-with-nonempty-subject",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::forbidden-dsa-leaf",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "unsupported_algorithm"
+ },
+ {
+  "id": "webpki::forbidden-weak-rsa-key-in-root",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "weak_key"
+ },
+ {
+  "id": "webpki::forbidden-weak-rsa-in-leaf",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "weak_key"
+ },
+ {
+  "id": "webpki::forbidden-rsa-not-divisable-by-8-in-root",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::forbidden-rsa-key-not-divisable-by-8-in-leaf",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::ee-basicconstraints-ca",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "ok"
+ },
+ {
+  "id": "webpki::ca-as-leaf",
+  "expected": "FAILURE",
+  "go": "ok",
+  "ours": "invalid_key_usage"
+ }
+]

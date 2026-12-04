@@ -28,7 +28,8 @@
     "typecheck": "tsc -p tsconfig.test.json",
     "test": "node --test --test-reporter=spec test/*.test.ts",
     "gen:psl": "node scripts/gen-psl.mjs",
-    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+    "prepublishOnly": "npm run typecheck && npm run build && npm test",
+    "corpus:snapshot": "node test/corpus/snapshot.ts"
   },
   "keywords": [
     "x509",
