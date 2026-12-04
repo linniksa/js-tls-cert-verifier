@@ -1,0 +1,4 @@
+node_modules/
+dist/
+.cache/
+test/corpus/go-export/overlay.json

@@ -1,0 +1,69 @@
+tls-cert-verifier includes or is derived from the following third-party work.
+
+================================================================================
+1. Go crypto/x509 (BSD-3-Clause)
+================================================================================
+Path building and validation (src/path.ts, src/name-constraints.ts,
+src/names.ts, parts of src/certificate.ts and src/signature.ts) are ported from
+Go's crypto/x509 at go1.27.4, commit 7b2881024c95a11ddb86663a616340aa3a88b67f:
+verify.go, constraints.go, cert_pool.go, parser.go, x509.go. Tests in
+test/upstream.test.ts use certificates and cases from verify_test.go and
+name_constraints_test.go (exported to test/corpus/go-upstream-cases.json), and
+test/corpus/limbo.ts ports the harness of x509limbo_test.go.
+
+Copyright 2009 The Go Authors.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google LLC nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+================================================================================
+2. Public Suffix List (Mozilla Public License 2.0)
+================================================================================
+third_party/chromium-psl/effective_tld_names.dat is an unmodified copy of the
+Public Suffix List snapshot shipped in Chromium 156.0.8078.109
+(net/base/registry_controlled_domains/effective_tld_names.dat). src/psl-data.ts
+(dist/psl-data.js in the npm package) is generated from its ICANN section by
+scripts/gen-psl.mjs (single-label rules dropped, Brotli-compressed). The list is published by the Public Suffix
+List project, https://publicsuffix.org/, under the Mozilla Public License,
+v. 2.0. A copy of the MPL is available at https://mozilla.org/MPL/2.0/.
+The source form of the covered file is third_party/chromium-psl/effective_tld_names.dat
+in the source repository.
+
+================================================================================
+3. Chromium (BSD-3-Clause) — behavior reference only
+================================================================================
+The hostname rules in src/hostname.ts follow the behavior of Chromium
+156.0.8078.109 net/cert/x509_certificate.cc (X509Certificate::VerifyHostname).
+No Chromium source code is included.
+Copyright 2012 The Chromium Authors. Use governed by a BSD-style license.
+
+================================================================================
+4. x509-limbo (Apache-2.0) — test data, downloaded, not redistributed
+================================================================================
+The x509-limbo corpus (https://github.com/C2SP/x509-limbo, commit feb7caccc1af)
+is downloaded at test time (test/corpus/fetch-limbo.ts) and verified by SHA-256.
+Only test case identifiers are included in this repository
+(test/corpus/limbo-differences.json, test/corpus/go-limbo-verdicts.json).

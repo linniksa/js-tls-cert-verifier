@@ -1,0 +1,31 @@
+{
+  "name": "tls-cert-verifier",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline TLS server certificate chain and hostname verification for Node.js, ported from Go crypto/x509",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "engines": {
+    "node": ">=24.11"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json"
+  },
+  "keywords": [
+    "x509",
+    "tls",
+    "certificate",
+    "verification",
+    "pki"
+  ],
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/linniksa/tls-cert-verifier.git"
+  }
+}
